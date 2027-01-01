@@ -43,7 +43,7 @@ header {
   isolation: isolate;
   background:
     linear-gradient(90deg, #030620 3%, #030620d9 27%, transparent 68%),
-    url("/cidade.webp") center bottom/cover;
+    url("./assets/cidade.webp") center bottom/cover;
   height: clamp(650px, 53vw, 920px);
 }
 canvas {
@@ -122,7 +122,7 @@ h1 span:before {
   left: 0.075em;
   width: 0.36em;
   height: 0.18em;
-  background: url("/til.svg") center/contain no-repeat;
+  background: url("./assets/til.svg") center/contain no-repeat;
 }
 .hero p,
 .hero small {
@@ -133,7 +133,7 @@ h1 span:before {
 .hero small {
   display: block;
   color: white;
-  font-size: clamp(17px, 1.5vw, 24px);
+  font-size: clamp(14px, 1.5vw, 22px);
   margin-top: 6px;
 }
 .cta {
@@ -285,7 +285,7 @@ body:has(dialog[open]) {
     height: auto;
     background:
       linear-gradient(#030620 34%, transparent 80%),
-      url("/cidade.webp") 83% bottom/auto 64% no-repeat,
+      url("./assets/cidade.webp") 83% bottom/auto 64% no-repeat,
       #030620;
   }
   nav {
