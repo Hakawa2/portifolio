@@ -64,10 +64,8 @@ function canvasPainter(canvas: HTMLCanvasElement): Paint | null {
 }
 
 export function rain(host: HTMLElement, motion: MediaQueryList) {
-  const button = document.createElement("button");
-  button.className = "rain-toggle";
-  button.type = "button";
-  host.append(button);
+  const toggle = host.querySelector<HTMLInputElement>("#rain-switch")!;
+  const showers = host.querySelector<HTMLElement>(".showers")!;
   const count = Math.min(950, Math.round(host.clientWidth * 0.52));
   let canvas = document.createElement("canvas");
   let paint: Paint | null = null;
@@ -82,11 +80,12 @@ export function rain(host: HTMLElement, motion: MediaQueryList) {
       paint = canvasPainter(canvas);
     }
     if (!paint) {
-      button.remove();
+      // CSS rain remains active when neither canvas context is available.
       return;
     }
     canvas.setAttribute("aria-hidden", "true");
     host.prepend(canvas);
+    showers.hidden = true;
     loading = false;
     sync();
   }
@@ -97,7 +96,6 @@ export function rain(host: HTMLElement, motion: MediaQueryList) {
   }));
   const points = new Float32Array(count * 6);
   let visible = false,
-    paused = !motion.matches,
     last = 0,
     request = 0;
   function frame(now: number) {
@@ -130,8 +128,8 @@ export function rain(host: HTMLElement, motion: MediaQueryList) {
   function sync() {
     cancelAnimationFrame(request);
     last = 0;
+    const paused = motion.matches === toggle.checked;
     canvas.hidden = paused;
-    button.textContent = paused ? "▷ Ativar chuva" : "Ⅱ Pausar chuva";
     if (!visible || document.hidden || paused || loading) return;
     if (!paint) {
       void initialize();
@@ -139,13 +137,10 @@ export function rain(host: HTMLElement, motion: MediaQueryList) {
     }
     request = requestAnimationFrame(frame);
   }
-  button.onclick = () => {
-    paused = !paused;
-    sync();
-  };
+  toggle.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   motion.addEventListener("change", () => {
-    paused = !motion.matches;
+    toggle.checked = false;
     sync();
   });
   new IntersectionObserver(([entry]) => {
