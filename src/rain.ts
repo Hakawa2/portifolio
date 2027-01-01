@@ -28,7 +28,7 @@ async function painter(
       new LineBasicMaterial({
         color: 0x94dcff,
         transparent: true,
-        opacity: 0.46,
+        opacity: 0.55,
       }),
     );
     lines.frustumCulled = false;
@@ -41,6 +41,10 @@ async function painter(
       renderer.render(scene, camera);
     };
   }
+  return canvasPainter(canvas);
+}
+
+function canvasPainter(canvas: HTMLCanvasElement): Paint | null {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   return (points, w, h) => {
@@ -49,7 +53,7 @@ async function painter(
       canvas.height = h;
     }
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(148,220,255,.46)";
+    ctx.strokeStyle = "rgba(148,220,255,.55)";
     ctx.beginPath();
     for (let i = 0; i < points.length; i += 6) {
       ctx.moveTo(points[i] * w, (1 - points[i + 1]) * h);
@@ -59,16 +63,33 @@ async function painter(
   };
 }
 
-export async function rain(host: HTMLElement, motion: MediaQueryList) {
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute("aria-hidden", "true");
-  const count = Math.min(650, Math.round(host.clientWidth * 0.45));
-  const paint = await painter(canvas, count);
-  if (!paint) return;
-  host.prepend(canvas);
+export function rain(host: HTMLElement, motion: MediaQueryList) {
   const button = document.createElement("button");
   button.className = "rain-toggle";
+  button.type = "button";
   host.append(button);
+  const count = Math.min(950, Math.round(host.clientWidth * 0.52));
+  let canvas = document.createElement("canvas");
+  let paint: Paint | null = null;
+  let loading = false;
+  async function initialize() {
+    loading = true;
+    try {
+      paint = await painter(canvas, count);
+    } catch {
+      // A canvas bound to WebGL cannot be reused for a 2D context.
+      canvas = document.createElement("canvas");
+      paint = canvasPainter(canvas);
+    }
+    if (!paint) {
+      button.remove();
+      return;
+    }
+    canvas.setAttribute("aria-hidden", "true");
+    host.prepend(canvas);
+    loading = false;
+    sync();
+  }
   const drops = Array.from({ length: count }, () => ({
     x: Math.random(),
     y: Math.random() * 1.04 - 0.04,
@@ -76,10 +97,11 @@ export async function rain(host: HTMLElement, motion: MediaQueryList) {
   }));
   const points = new Float32Array(count * 6);
   let visible = false,
-    paused = false,
+    paused = !motion.matches,
     last = 0,
     request = 0;
   function frame(now: number) {
+    if (!paint) return;
     request = requestAnimationFrame(frame);
     if (now - last < 32) return;
     const dt = last ? Math.min(now - last, 65) / 1000 : 0;
@@ -96,29 +118,36 @@ export async function rain(host: HTMLElement, motion: MediaQueryList) {
         drop.y += 1.04;
         drop.x = Math.random();
       }
-      const length = 5 + 15 * drop.depth;
+      const length = 7 + 19 * drop.depth;
       const j = i * 6;
       points[j] = drop.x;
       points[j + 1] = drop.y;
       points[j + 3] = drop.x + (length * wind) / w;
       points[j + 4] = drop.y + length / h;
     });
-    paint!(points, w, h);
+    paint(points, w, h);
   }
   function sync() {
     cancelAnimationFrame(request);
     last = 0;
-    button.hidden = canvas.hidden = !motion.matches;
-    button.textContent = paused ? "▷ Retomar chuva" : "Ⅱ Pausar chuva";
-    if (visible && !document.hidden && motion.matches && !paused)
-      request = requestAnimationFrame(frame);
+    canvas.hidden = paused;
+    button.textContent = paused ? "▷ Ativar chuva" : "Ⅱ Pausar chuva";
+    if (!visible || document.hidden || paused || loading) return;
+    if (!paint) {
+      void initialize();
+      return;
+    }
+    request = requestAnimationFrame(frame);
   }
   button.onclick = () => {
     paused = !paused;
     sync();
   };
   document.addEventListener("visibilitychange", sync);
-  motion.addEventListener("change", sync);
+  motion.addEventListener("change", () => {
+    paused = !motion.matches;
+    sync();
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();

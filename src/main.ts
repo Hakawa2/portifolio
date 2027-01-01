@@ -1,3 +1,4 @@
+import { rain } from "./rain";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import ponce from "./assets/ponce-solucoes.jpg";
@@ -117,12 +118,4 @@ if (motion.matches) {
     });
   });
 }
-function startRain() {
-  if (!motion.matches) return;
-  motion.removeEventListener("change", startRain);
-  import("./rain").then(({ rain }) =>
-    rain(document.querySelector("header")!, motion),
-  );
-}
-motion.addEventListener("change", startRain);
-startRain();
+rain(document.querySelector("header")!, motion);
