@@ -196,8 +196,12 @@
       </section>
     </main>
     <footer id="contato">
-      <div class="scenery" aria-hidden="true">
+      <div class="scenery">
+        <img class="canal" src="./src/assets/canal.webp" alt="" width="1983" height="793" loading="lazy" />
         <i class="cascade"></i><i class="ripples"></i><i class="glints"></i>
+        <canvas class="catch" width="530" height="380" aria-hidden="true"></canvas>
+        <button class="float" type="button" hidden aria-label="Puxar um peixe com o Byte" title="Fisgou! Clique para puxar"></button>
+        <span class="catch-status" role="status"></span>
       </div>
       <div class="story">
         <small>04 / Contato</small>
@@ -216,6 +220,7 @@
       <form method="dialog"><button aria-label="Fechar">✕</button></form>
       <div id="detalhe"></div>
     </dialog>
+    <script type="module" src="./src/fishing.js"></script>
     <script type="module" src="./src/byte.js"></script>
     <script type="module" src="./src/main.ts"></script>
   </body>
