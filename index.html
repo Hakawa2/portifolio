@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hakawã Alves • Front-end Sênior</title>
+    <meta
+      name="description"
+      content="Portfólio de Hakawã Alves. Arquitetura front-end, Open Finance, e-commerce e experiências interativas com Three.js e GSAP."
+    />
+    <link rel="icon" href="./til.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body id="inicio">
+    <header>
+      <nav class="wrap">
+        <a href="#inicio" aria-label="Início"
+          ><img width="46" height="23" src="./til.svg" alt=""
+        /></a>
+        <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a
+        ><a href="#contato">Contato ↗</a>
+      </nav>
+      <div class="wrap hero">
+        <div class="copy">
+          <h1 aria-label="Hakawã Alves">Hakaw<span>ã</span><br />Alves</h1>
+          <p>Front-end Sênior</p>
+          <small>Three.js + GSAP</small>
+          <a class="cta" href="#projetos">Ver projetos ↘</a>
+        </div>
+        <img
+          class="byte"
+          src="./byte.webp"
+          alt="Byte, uma tartaruga robótica de boné, programando no terraço."
+          fetchpriority="high"
+        />
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="projetos">
+        <small>01 / Portfólio</small>
+        <h2>Projetos selecionados</h2>
+        <div class="grid"></div>
+      </section>
+      <section>
+        <small>02 / CI&amp;T · Itaú</small>
+        <h2>Produtos financeiros</h2>
+        <div id="banco"></div>
+      </section>
+      <section id="sobre">
+        <small>03 / Sobre mim</small>
+        <h2>Da loja virtual ao Open Finance</h2>
+        <p>
+          Sou Hakawã Alves, desenvolvedor front-end em Campinas, SP. Comecei na
+          Confidence Câmbio em 2019, modernizando o e-commerce com React e
+          Redux. Na Stoom, participei do lançamento de quatro lojas virtuais com
+          React e Next.js.
+        </p>
+        <p>
+          Desde 2022, atuo pela CI&amp;T no Itaú. Defino arquitetura, oriento
+          desenvolvedores e acompanho as entregas até a produção. Nos meus
+          projetos autorais, exploro animação e 3D na web.
+        </p>
+      </section>
+    </main>
+    <footer id="contato" class="wrap">
+      <h2>Vamos conversar?</h2>
+      <a href="https://www.linkedin.com/in/hakawa-alves">LinkedIn ↗</a>
+      <a href="https://github.com/Hakawa2">GitHub ↗</a>
+    </footer>
+    <dialog aria-labelledby="nome">
+      <form method="dialog"><button aria-label="Fechar">✕</button></form>
+      <div id="detalhe"></div>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
