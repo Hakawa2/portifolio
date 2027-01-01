@@ -410,3 +410,15 @@ body:has(dialog[open]) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.byte[role="slider"] {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.byte[role="slider"]:active {
+  cursor: grabbing;
+}
+.byte[role="slider"]:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 5px var(--cyan));
+}
