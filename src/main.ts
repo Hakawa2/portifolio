@@ -112,9 +112,13 @@ if (motion.matches) {
       gsap.from(".byte", { y: 22, duration: 0.8, ease: "power2.out" });
     });
   });
-  if (matchMedia("(min-width: 800px)").matches) {
-    import("./rain").then(({ rain }) =>
-      rain(document.querySelector("header")!, motion),
-    );
-  }
 }
+function startRain() {
+  if (!motion.matches) return;
+  motion.removeEventListener("change", startRain);
+  import("./rain").then(({ rain }) =>
+    rain(document.querySelector("header")!, motion),
+  );
+}
+motion.addEventListener("change", startRain);
+startRain();
