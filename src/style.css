@@ -23,13 +23,14 @@ p {
   margin: auto;
 }
 a,
+summary,
 button {
   color: inherit;
   text-decoration: none;
   cursor: pointer;
 }
 a:hover,
-button:hover strong,
+summary:hover strong,
 small,
 footer a {
   color: var(--cyan);
@@ -226,13 +227,34 @@ button {
   padding: 0;
   display: block;
 }
-button > span {
+summary {
+  display: block;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary strong::after {
+  content: " ＋";
+  color: var(--cyan);
+}
+details[open] strong::after {
+  content: " −";
+}
+summary[aria-haspopup] strong::after {
+  content: " ↗";
+}
+.grid details p {
+  margin-top: 18px;
+}
+summary > span {
   color: #bec7df;
 }
-button img,
+summary img,
 dialog img {
   width: 100%;
   display: block;
+  height: auto;
   aspect-ratio: 1.7;
   object-fit: cover;
   margin-bottom: 20px;
@@ -261,7 +283,7 @@ strong {
   background: #131c35;
   border: 1px solid var(--line);
 }
-#banco button {
+#banco summary {
   width: 100%;
   border-top: 1px solid var(--line);
   padding: 28px 0;
@@ -312,12 +334,12 @@ body:has(dialog[open]) {
   html {
     scroll-behavior: smooth;
   }
-  button img {
+  summary img {
     transition:
       transform 0.35s,
       box-shadow 0.35s;
   }
-  button:is(:hover, :focus-visible) img {
+  summary:is(:hover, :focus-visible) img {
     transform: scale(1.05);
     box-shadow: 0 0 0 2px var(--cyan);
   }
@@ -355,10 +377,10 @@ body:has(dialog[open]) {
     position: relative;
   }
   .grid,
-  #banco button {
+  #banco summary {
     display: block;
   }
-  .grid button {
+  .grid details {
     margin-bottom: 42px;
     width: 100%;
   }
