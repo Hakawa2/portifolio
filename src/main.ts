@@ -23,6 +23,8 @@ if (typeof dialog.showModal === "function") {
         card.querySelector("p")!.cloneNode(true),
         summary.querySelector(".stack")!.cloneNode(true),
       );
+      const references = card.querySelector(".references");
+      if (references) detail.append(references.cloneNode(true));
       dialog.showModal();
       dialog.scrollTop = 0;
       event.preventDefault();

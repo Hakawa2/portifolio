@@ -393,3 +393,20 @@ body:has(dialog[open]) {
     padding: 50px 0;
   }
 }
+.references {
+  margin: 24px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.references small {
+  display: block;
+  margin-bottom: 8px;
+}
+.references a {
+  display: block;
+  width: fit-content;
+  padding: 10px 0;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
