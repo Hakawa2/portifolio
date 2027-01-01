@@ -1,0 +1,250 @@
+/* The roof, masonry, street and canal share the same horizontal plane. */
+.tower, .street, #contato {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #020620;
+}
+.tower {
+  border-top: 8px solid #101a41;
+  box-shadow: inset 0 12px 0 #03061b, inset 0 15px 0 #21265c;
+}
+.masonry, .weather, .scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.masonry {
+  background: url("./assets/fachada.webp") center / 100% 100% no-repeat;
+}
+.tower::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 8%, #02052061 19%, #02052066 81%, transparent 92%),
+    linear-gradient(#02041570, transparent 10% 88%, #020620 100%);
+  z-index: -1;
+}
+.tower section {
+  width: min(62%, 1120px);
+  margin: auto;
+  padding-block: clamp(60px, 6vw, 116px);
+}
+.tower section:last-child, .street, #contato {
+  border-bottom: none;
+}
+.tower section, .story {
+  text-shadow: 0 2px 5px #010317;
+}
+.tower summary img {
+  box-shadow: 0 0 0 2px #354475, 0 8px 0 #00031c;
+}
+.tower summary:hover img {
+  box-shadow: 0 0 0 2px var(--cyan), 0 8px 22px #00ebff33;
+}
+.tower .stack span {
+  background: #101934;
+  border-color: #32446c;
+}
+.tower small, .story small {
+  letter-spacing: .05em;
+}
+.street, #contato {
+  display: grid;
+  align-items: center;
+  min-height: 38.5vw;
+  padding: 5vw 0 10vw;
+}
+.story {
+  margin-left: max(8%, (100% - 1440px) / 2);
+  width: min(43%, 660px);
+}
+.story h2 {
+  font-size: clamp(34px, 3.6vw, 64px);
+  margin-bottom: 26px;
+}
+.story p {
+  color: #e1e9ff;
+  line-height: 1.55;
+}
+.scenery {
+  top: auto;
+  width: 100%;
+  aspect-ratio: 2.6;
+  background: url("./assets/rua.webp") bottom right / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, black 13%);
+}
+.street::after, #contato::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #030722aa 36%, transparent 58%);
+  mask-image: linear-gradient(black 65%, transparent 86%);
+}
+#contato {
+  min-height: 40vw;
+  padding-bottom: 8vw;
+}
+#contato .scenery {
+  aspect-ratio: 2.5;
+  background-image: url("./assets/canal.webp");
+}
+#contato .story {
+  width: min(38%, 625px);
+}
+#contato a {
+  display: inline-block;
+  padding-block: 14px;
+}
+#contato a:first-of-type {
+  background: var(--cyan);
+  color: #030620;
+  text-shadow: none;
+  padding-inline: 16px;
+  font-weight: bold;
+}
+#contato a:first-of-type:hover { background: white; }
+
+/* Decorative layers are anchored to details of each scene. */
+.weather {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black, transparent 21% 79%, black);
+}
+.weather::after {
+  content: "";
+  position: absolute;
+  inset: -320px -48px 0 0;
+  opacity: .43;
+  background: url("./assets/rain.svg") repeat;
+}
+.street .weather {
+  mask-image: linear-gradient(90deg, transparent 46%, black 95%);
+}
+.window, .lamp, .steam, .cascade, .ripples, .glints {
+  position: absolute;
+  display: block;
+}
+.window {
+  background: #020621;
+  opacity: 0;
+  width: 8.1%;
+  height: 7.5%;
+}
+.west { top: 48.4%; left: 5.1%; }
+.east { top: 14.7%; right: 5.5%; }
+.lamp {
+  inset: 9% 9% 62% 76%;
+  background: radial-gradient(#ffb62d80, transparent 65%);
+}
+.steam {
+  left: 60%;
+  bottom: 34%;
+  width: 8%;
+  height: 17%;
+  opacity: 0;
+  background: radial-gradient(ellipse, #dec8ff80, transparent 65%);
+}
+.cascade {
+  left: 55.5%;
+  top: 61%;
+  width: 5%;
+  height: 17%;
+  transform: skewX(-9deg);
+  background: repeating-linear-gradient(0deg, #cbffff80 0 3px, transparent 3px 22px);
+  mask-image: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 13px);
+}
+.ripples {
+  left: 60%;
+  top: 88%;
+  width: 8%;
+  height: 3%;
+  border: 2px solid #7cffff;
+  border-radius: 50%;
+  opacity: 0;
+}
+.glints {
+  inset: 82% 0 0;
+  background: repeating-linear-gradient(0deg, transparent 0 10px, #77efff55 10px 13px, transparent 13px 22px);
+  mask-image: repeating-linear-gradient(117deg, transparent 2%, black 4%, transparent 6% 11%);
+  mix-blend-mode: screen;
+}
+@keyframes darken {
+  0%, 45%, 76%, 100% { opacity: 0; }
+  46%, 75% { opacity: .85; }
+}
+@keyframes waft {
+  0% { opacity: 0; transform: translateY(15%); }
+  35% { opacity: .8; }
+  100% { opacity: 0; transform: translate(-40%, -85%); }
+}
+@keyframes glow { to { opacity: .35; } }
+@keyframes spill { to { background-position-y: 22px; } }
+@keyframes current { to { transform: translateX(2%); opacity: .2; } }
+@keyframes ring {
+  from { transform: scale(.32); opacity: .9; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+@keyframes drift { from { transform: translateY(-2%); } to { transform: translateY(2%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .weather::after { animation: downpour .72s linear infinite; }
+  .window { animation: darken 17s steps(1) infinite; }
+  .east { animation-delay: -10s; }
+  .lamp { animation: glow 3s ease-in-out infinite alternate; }
+  .steam { animation: waft 4s ease-out infinite; }
+  .cascade { animation: spill .38s steps(6) infinite; }
+  .ripples { animation: ring 2.4s ease-out infinite; }
+  .glints { animation: current 2s ease-in-out infinite alternate; }
+  @supports (animation-timeline: view()) {
+    .masonry {
+      inset-block: -3%;
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+  body:has(#rain-switch:checked) :is(.masonry, .window, .scenery i),
+  body:has(#rain-switch:checked) .weather::after {
+    animation-play-state: paused;
+  }
+  body:has(#rain-switch:checked) .weather { visibility: hidden; }
+}
+@media (max-width: 1100px) {
+  .tower section { width: 74%; }
+  .tower::after {
+    background: linear-gradient(90deg, transparent, #020620ed 13% 87%, transparent);
+  }
+  .story { margin-left: 6%; width: 48%; }
+}
+@media (max-width: 900px) {
+  .street, #contato {
+    display: block;
+    padding: 48px 0 62vw;
+  }
+  .street .scenery, #contato .scenery {
+    width: 170%;
+    left: auto;
+    mask-image: linear-gradient(transparent, black 18%);
+  }
+  .street::after, #contato::after { display: none; }
+  .story, #contato .story { margin: auto; width: 86%; }
+  .street .weather { mask-image: linear-gradient(transparent 50%, black); }
+}
+@media (max-width: 800px) {
+  .tower section { width: 84%; }
+  .tower::after {
+    background: linear-gradient(90deg, #02062044, #020620e0 8% 92%, #02062044);
+  }
+  .masonry {
+    background-size: 118% auto;
+    background-repeat: repeat-y;
+  }
+  .window { display: none; }
+  .grid details:last-child { margin-bottom: 0; }
+  #contato a { margin-right: 8px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .tower strong { font-size: clamp(19px, 5.6vw, 24px); }
+  .tower .stack { gap: 6px; }
+  .tower .stack span { padding: 5px 7px; }
+}
